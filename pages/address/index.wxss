@@ -1,0 +1,41 @@
+.item {
+  margin-bottom: 14rpx;
+}
+
+.top {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+.default {
+  color: var(--primary-dark);
+  background: #f6ffed;
+  border-radius: 999rpx;
+  padding: 2rpx 10rpx;
+  font-size: 20rpx;
+}
+
+.addr {
+  margin-top: 8rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.actions {
+  margin-top: 10rpx;
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  color: #999;
+  font-size: 22rpx;
+}
+
+.btn {
+  margin-top: 26rpx;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999rpx;
+}

@@ -1,0 +1,57 @@
+{
+  "description": "田间优选农产品拼团小程序",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "showShadowRootInWxmlPanel": true,
+    "packNpmManually": false,
+    "ignoreUploadUnusedFiles": true,
+    "compileHotReLoad": true,
+    "useStaticServer": true,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "packNpmRelationList": [],
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "useCompilerPlugins": false,
+    "condition": false,
+    "swc": false,
+    "disableSWC": true,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.4.3",
+  "appid": "wxb29c704305943a8f",
+  "projectname": "tianjian-youxuan",
+  "simulatorType": "wechat",
+  "condition": {},
+  "cloudfunctionRoot": "cloudfunctions/",
+  "srcMiniprogramRoot": "./",
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "node_modules" },
+      { "type": "folder", "value": ".git" },
+      { "type": "folder", "value": ".codebuddy/figma" },
+      { "type": "folder", "value": "cloudfunctions/**/node_modules" },
+      { "type": "file", "value": "*.map" },
+      { "type": "file", "value": "*.log" },
+      { "type": "file", "value": "*.zip" },
+      { "type": "file", "value": "*.rar" },
+      { "type": "folder", "value": "assets/raw" }
+    ],
+    "include": []
+  },
+  "editorSetting": {}
+}

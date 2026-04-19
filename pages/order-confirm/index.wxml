@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="card address" bindtap="goAddress">
+    <block wx:if="{{address}}">
+      <view class="name-row">
+        <text>{{address.name}}</text>
+        <text>{{address.mobile}}</text>
+      </view>
+      <view class="detail">{{address.province}}{{address.city}}{{address.district}}{{address.detail}}</view>
+    </block>
+    <view wx:else class="placeholder">请添加收货地址</view>
+  </view>
+
+  <view class="card goods">
+    <view wx:for="{{items}}" wx:key="productId" class="item">
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="info">
+        <view class="title text-ellipsis-2">{{item.title}}</view>
+        <view class="meta">x{{item.qty}}</view>
+      </view>
+      <view class="price">¥{{item.price}}</view>
+    </view>
+  </view>
+
+  <view class="card amount-card">
+    <view class="line"><text>商品金额</text><text>¥{{amount}}</text></view>
+    <view class="line"><text>运费</text><text>¥{{shippingFee}}</text></view>
+    <view class="line"><text>优惠</text><text>-¥{{discount}}</text></view>
+    <view class="line total"><text>实付款</text><text>¥{{amount + shippingFee - discount}}</text></view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="pay">实付 <text class="money">¥{{amount + shippingFee - discount}}</text></view>
+    <button class="submit" loading="{{submitting}}" bindtap="onSubmit">立即支付</button>
+  </view>
+</view>

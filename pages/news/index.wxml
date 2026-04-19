@@ -1,0 +1,16 @@
+<view class="container">
+  <view class="notice card">资讯内容不在小程序内落地，仅提供可信来源链接跳转（域名请在后台白名单配置）。</view>
+
+  <skeleton wx:if="{{loading}}" count="4" />
+  <empty-state wx:elif="{{!list.length}}" title="暂无资讯" />
+
+  <view wx:else>
+    <view class="card item" wx:for="{{list}}" wx:key="url" data-url="{{item.url}}" data-title="{{item.title}}" bindtap="goLink">
+      <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+      <view class="content">
+        <view class="title text-ellipsis-2">{{item.title}}</view>
+        <view class="meta">{{item.source}} · {{item.publishAt}}</view>
+      </view>
+    </view>
+  </view>
+</view>

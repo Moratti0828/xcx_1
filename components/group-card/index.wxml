@@ -1,0 +1,16 @@
+<view class="group-card" bindtap="onTapCard">
+  <image class="cover" src="{{group.productCover || group.cover}}" mode="aspectFill" />
+  <view class="info">
+    <view class="title text-ellipsis-2">{{group.productTitle || group.title}}</view>
+    <view class="row">
+      <text class="group-price">拼团价 ¥{{group.groupPrice}}</text>
+      <text class="joined">已参团 {{group.peopleJoined}} / {{group.peopleRequired}}</text>
+    </view>
+    <view class="avatar-row">
+      <block wx:for="{{group.memberAvatars}}" wx:key="*this">
+        <image class="avatar" src="{{item}}" />
+      </block>
+    </view>
+    <countdown expireAt="{{group.expireAt || 0}}" />
+  </view>
+</view>

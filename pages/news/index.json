@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "公益资讯",
+  "usingComponents": {
+    "skeleton": "/components/skeleton/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

@@ -1,0 +1,105 @@
+[2026-04-04 14:06:30] CloudBase Deployment Log
+Project: c:/Users/13412/CodeBuddy/xiao_cheng_xu
+EnvId: cloud1-7g4vim916e87b755
+Region: ap-shanghai
+
+1) Environment & Existing Deployment Check
+- envQuery(info): PASS (EnvStatus=NORMAL)
+- Existing cloud functions: 0 -> fresh deployment
+- Existing collections: 0 -> fresh deployment
+- README.md deployment record: not found
+
+2) Dependency & Service Preflight
+- Local cloudfunctions dependency install: PASS (8/8)
+- Syntax preflight (node --check): PASS (8/8)
+
+3) Database Provisioning
+Created collections:
+- products
+- categories
+- groups
+- orders
+- users
+- banners
+- links
+
+Security rules applied:
+- READONLY: products, categories, banners, links
+- PRIVATE: groups, orders, users
+
+4) Cloud Function Deployment
+Created/updated functions (Nodejs18.15, handler=index.main):
+- getHomeData
+- search
+- createGroup
+- joinGroup
+- createOrder
+- payUnifiedOrder
+- getOrders
+- initData
+
+Function list verification:
+- TotalCount=8
+- All status=Active
+
+5) Data Initialization
+Invoke initData: PASS
+- categories=5
+- products=5
+- banners=5
+- links=5
+RequestId: 955a2670-8ab3-487a-99ac-aad47ce76a1b
+
+6) Smoke Tests (Cloud Runtime)
+6.1 search(keyword=苹果): PASS
+- returned list and categories
+RequestId: b48092b0-6ddc-4dc2-a623-a25a5c19d76a
+
+6.2 getHomeData(action=initUser/openid): PASS
+- user bootstrap OK
+RequestId: 60277119-3c0c-4b76-88f2-b2556587a5f8
+
+6.3 getHomeData(skip/limit/openid): PASS
+- banners/categories/groups/links/recommendProducts/vipProducts returned
+RequestId: 7d265612-8990-435f-a9c5-ce0aadeb98a7
+
+6.4 createGroup(openid=test_openid_1): PASS
+- group created status=ongoing
+RequestId: 4a5ed156-eaa1-448a-b56b-d809f907fb3a
+
+6.5 joinGroup(openid=test_openid_2): PASS
+- group status moved to success
+RequestId: c477a743-e888-45f2-b6da-f27eee533d3d
+
+6.6 createOrder(openid=test_openid_1): PASS
+- order created status=pending payStatus=unpaid amount=49.9
+RequestId: f48f7449-c8df-4ed2-b9dc-ac4eed04f0b6
+
+6.7 payUnifiedOrder(orderId/mockPaySuccess=true): PASS
+- payment params returned, order marked paid
+RequestId: 3286efbe-eba6-472c-8d46-b59e9015f538
+
+6.8 getOrders(openid=test_openid_1): PASS
+- paid order visible in list
+RequestId: c5ad9979-70c8-4cd4-9ae7-143c13b2556a
+
+7) Data Verification Snapshot
+Collection counts:
+- banners: 5
+- categories: 5
+- groups: 2
+- links: 5
+- orders: 1
+- products: 5
+- users: 1
+
+8) Deployment Result
+- Cloud environment connected and usable: YES
+- Database initialized: YES
+- Cloud functions deployed: YES
+- Core business flow test: PASS
+- Project ready for mini-program runtime verification in WeChat DevTools: YES
+
+9) Notes
+- payUnifiedOrder is a mock payment implementation; keep TODO for real WeChat payment signing/reconciliation.
+- One early test group contains memberOpenids=[null] from pre-fallback invocation, harmless for current demo; can clean manually if needed.

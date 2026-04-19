@@ -1,0 +1,115 @@
+.page {
+  padding: 24rpx;
+}
+
+.hero {
+  border-radius: 20rpx;
+  padding: 30rpx 24rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #ff7875, #ff4d4f);
+}
+
+.hero.success {
+  background: linear-gradient(135deg, #95de64, #52c41a);
+}
+
+.hero.failed {
+  background: linear-gradient(135deg, #bfbfbf, #8c8c8c);
+}
+
+.status-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.card {
+  margin-top: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx;
+}
+
+.subtitle {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.avatars {
+  margin-top: 14rpx;
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 66rpx;
+  height: 66rpx;
+  border-radius: 50%;
+  background: #f1f1f1;
+  text-align: center;
+  line-height: 66rpx;
+}
+
+.empty {
+  color: #999;
+  border: 1rpx dashed #d9d9d9;
+}
+
+.progress {
+  margin-top: 10rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.product-card {
+  display: flex;
+  gap: 16rpx;
+}
+
+.cover {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12rpx;
+}
+
+.info {
+  flex: 1;
+}
+
+.title {
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.price {
+  margin-top: 12rpx;
+  color: var(--danger);
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.btn-wrap {
+  margin-top: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.join-btn,
+.share-btn {
+  border-radius: 999rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  font-size: 28rpx;
+}
+
+.join-btn {
+  color: #fff;
+  background: var(--danger);
+}
+
+.share-btn {
+  color: var(--primary-dark);
+  background: #f6ffed;
+}

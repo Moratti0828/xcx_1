@@ -1,0 +1,21 @@
+<view class="card {{mode === 'list' ? 'list' : ''}}" bindtap="onTapCard">
+  <image class="cover" mode="aspectFill" src="{{product.cover}}" />
+  <view class="content">
+    <view class="title text-ellipsis-2">{{product.title}}</view>
+    <view class="meta">产地：{{product.origin || '未知产地'}}</view>
+    <view class="tags">
+      <block wx:for="{{product.tags}}" wx:key="*this">
+        <text class="tag">{{item}}</text>
+      </block>
+    </view>
+    <view class="price-row">
+      <text class="price">¥{{product.price}}</text>
+      <text wx:if="{{isVip}}" class="vip">VIP ¥{{product.vipPrice}}</text>
+      <text class="group">拼团 ¥{{product.groupPrice}}</text>
+    </view>
+    <view class="foot">
+      <text>销量 {{product.soldCount || 0}}</text>
+      <text>库存 {{product.stock || 0}}</text>
+    </view>
+  </view>
+</view>

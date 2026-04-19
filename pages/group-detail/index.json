@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "拼团详情",
+  "usingComponents": {
+    "countdown": "/components/countdown/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

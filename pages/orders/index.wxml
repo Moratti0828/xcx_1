@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="tabs card">
+    <block wx:for="{{tabs}}" wx:key="value">
+      <view wx:if="{{status===item.value}}" class="tab on" data-value="{{item.value}}" bindtap="switchTab">{{item.label}}</view>
+      <view wx:else class="tab" data-value="{{item.value}}" bindtap="switchTab">{{item.label}}</view>
+    </block>
+  </view>
+
+  <skeleton wx:if="{{loading}}" count="4" />
+  <empty-state wx:elif="{{!list.length}}" title="暂无订单" desc="快去选购农产品吧" />
+
+  <view wx:else>
+    <view class="card order" wx:for="{{list}}" wx:key="_id" data-id="{{item._id}}" bindtap="goDetail">
+      <view class="head">
+        <text>订单号 {{item._id}}</text>
+        <text class="status">{{item.status}}</text>
+      </view>
+      <view class="goods" wx:for="{{item.items}}" wx:key="productId">
+        <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="info">
+          <view class="text-ellipsis-2">{{item.title}}</view>
+          <view class="meta">x{{item.qty}}</view>
+        </view>
+        <text class="price">¥{{item.price}}</text>
+      </view>
+      <view class="total">实付 ¥{{item.amount}}</view>
+    </view>
+    <view wx:if="{{hasMore && loadingMore}}" class="load-more">加载中...</view>
+    <view wx:elif="{{hasMore}}" class="load-more">上滑加载更多</view>
+    <view wx:else class="load-more">没有更多订单了</view>
+  </view>
+</view>

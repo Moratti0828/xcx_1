@@ -1,0 +1,70 @@
+.page {
+  padding: 24rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, #52c41a, #4caf50);
+  border-radius: 20rpx;
+  padding: 32rpx;
+  color: #fff;
+  text-align: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.8);
+}
+
+.name {
+  margin-top: 14rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+}
+
+.vip {
+  margin: 12rpx auto 0;
+  width: fit-content;
+  background: #fffbe6;
+  color: #ad6800;
+  border-radius: 999rpx;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+}
+
+.sub {
+  margin-top: 10rpx;
+  font-size: 22rpx;
+  opacity: 0.95;
+}
+
+.card {
+  margin-top: 18rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 14rpx;
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  text-align: center;
+}
+
+.item {
+  font-size: 24rpx;
+  padding: 16rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 22rpx 8rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 26rpx;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}

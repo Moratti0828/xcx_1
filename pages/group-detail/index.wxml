@@ -1,0 +1,35 @@
+<view class="page">
+  <empty-state wx:if="{{!loading && !group}}" title="拼团不存在" desc="该团已结束或已失效" />
+
+  <block wx:elif="{{group}}">
+    <view class="hero {{group.status}}">
+      <view class="status-title" wx:if="{{group.status==='ongoing'}}">还差 {{group.peopleRequired - group.peopleJoined}} 人成团</view>
+      <view class="status-title" wx:elif="{{group.status==='success'}}">拼团成功，快去下单</view>
+      <view class="status-title" wx:else>拼团已失败</view>
+      <countdown wx:if="{{group.status==='ongoing'}}" expireAt="{{group.expireAt || 0}}" bind:end="loadGroup" />
+    </view>
+
+    <view class="card member-card">
+      <view class="subtitle">参团成员</view>
+      <view class="avatars">
+        <image wx:for="{{group.memberAvatars}}" wx:key="*this" class="avatar" src="{{item}}" />
+        <view wx:for="{{emptySlots}}" wx:key="*this" class="avatar empty">?</view>
+
+      </view>
+      <view class="progress">已参团 {{group.peopleJoined}} / {{group.peopleRequired}}</view>
+    </view>
+
+    <view class="card product-card" wx:if="{{product}}">
+      <image class="cover" src="{{product.cover}}" mode="aspectFill" />
+      <view class="info">
+        <view class="title text-ellipsis-2">{{product.title}}</view>
+        <view class="price">拼团价 ¥{{product.groupPrice}}</view>
+      </view>
+    </view>
+
+    <view class="btn-wrap" wx:if="{{group.status==='ongoing'}}">
+      <button class="join-btn" bindtap="handleJoin">立即参团</button>
+      <button class="share-btn" open-type="share">邀请好友参团</button>
+    </view>
+  </block>
+</view>

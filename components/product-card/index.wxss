@@ -1,0 +1,89 @@
+.card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-light);
+  overflow: hidden;
+}
+
+.cover {
+  width: 100%;
+  height: 240rpx;
+  background: #f3f3f3;
+}
+
+.content {
+  padding: 16rpx;
+}
+
+.title {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--text-primary);
+  min-height: 72rpx;
+}
+
+.meta {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: var(--text-secondary);
+}
+
+.tags {
+  margin-top: 8rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  color: var(--primary-dark);
+  background: #f6ffed;
+  border-radius: 999rpx;
+  padding: 2rpx 12rpx;
+}
+
+.price-row {
+  margin-top: 14rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 6rpx;
+}
+
+.price {
+  font-size: 30rpx;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.vip {
+  font-size: 24rpx;
+  color: var(--primary-dark);
+}
+
+.group {
+  font-size: 22rpx;
+  color: #ff7a45;
+}
+
+.foot {
+  margin-top: 8rpx;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-tertiary);
+  font-size: 20rpx;
+}
+
+.list {
+  display: flex;
+}
+
+.list .cover {
+  width: 220rpx;
+  height: 220rpx;
+  flex-shrink: 0;
+}
+
+.list .content {
+  flex: 1;
+}

@@ -1,0 +1,9 @@
+<view class="skeleton-wrap {{type}}">
+  <block wx:for="{{arr}}" wx:key="*this">
+    <view class="item">
+      <view class="thumb shimmer"></view>
+      <view class="line shimmer"></view>
+      <view class="line short shimmer"></view>
+    </view>
+  </block>
+</view>

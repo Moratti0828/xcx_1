@@ -1,0 +1,10 @@
+.page {
+  height: 100vh;
+}
+
+.tip {
+  padding: 12rpx 20rpx;
+  font-size: 22rpx;
+  color: #ad6800;
+  background: #fffbe6;
+}

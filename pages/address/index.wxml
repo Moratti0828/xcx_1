@@ -1,0 +1,16 @@
+<view class="container">
+  <view wx:for="{{list}}" wx:key="mobile" class="card item" data-idx="{{index}}" bindtap="select">
+    <view class="top">
+      <text>{{item.name}}</text>
+      <text>{{item.mobile}}</text>
+      <text wx:if="{{item.isDefault}}" class="default">默认</text>
+    </view>
+    <view class="addr">{{item.province}}{{item.city}}{{item.district}}{{item.detail}}</view>
+    <view class="actions">
+      <text data-idx="{{index}}" bindtap="edit">编辑</text>
+      <text data-idx="{{index}}" bindtap="remove">删除</text>
+    </view>
+  </view>
+
+  <button class="btn" bindtap="add">新增地址</button>
+</view>

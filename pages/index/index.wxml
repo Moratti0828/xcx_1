@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="search-bar card">
+    <input class="search-input" placeholder="搜索新鲜农产品" value="{{keyword}}" bindinput="onInput" confirm-type="search" bindconfirm="onSearch" />
+    <text wx:if="{{keyword}}" class="clear" bindtap="onClear">清空</text>
+    <button class="search-btn" bindtap="onSearch">搜索</button>
+  </view>
+
+  <view class="hot-row">
+    <text class="label">热词：</text>
+    <block wx:for="{{hotKeywords}}" wx:key="*this">
+      <text class="hot" data-keyword="{{item}}" bindtap="onTapHot">{{item}}</text>
+    </block>
+  </view>
+
+  <skeleton wx:if="{{loading}}" type="list" count="6" />
+  <empty-state wx:elif="{{error}}" title="加载失败" desc="请下拉重试" buttonText="重新加载" bind:retry="loadHome" />
+
+  <block wx:else>
+    <swiper class="banner" circular autoplay interval="3600" indicator-dots indicator-active-color="#52C41A">
+      <block wx:for="{{banners}}" wx:key="title">
+        <swiper-item>
+          <image class="banner-img" src="{{item.image}}" mode="aspectFill" />
+        </swiper-item>
+      </block>
+    </swiper>
+
+    <view class="card section category-section">
+      <view class="section-title">分类入口</view>
+      <view class="category-grid">
+        <block wx:for="{{categories}}" wx:key="id">
+          <view class="category-item" data-id="{{item.id}}" bindtap="onTapCategory">
+            <view class="icon-wrap">
+              <image class="icon" src="{{item.iconPath}}" mode="aspectFit" />
+            </view>
+            <text>{{item.name}}</text>
+          </view>
+
+        </block>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="head-row">
+        <text class="section-title">拼团专区</text>
+        <text class="badge-hot">限时进行中</text>
+      </view>
+      <scroll-view scroll-x class="group-scroll">
+        <view class="group-wrap">
+          <group-card wx:for="{{groups}}" wx:key="_id" group="{{item}}" bind:tap="onTapGroup" />
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:if="{{isVip}}" class="card section vip-block">
+      <view class="section-title">老用户专区</view>
+      <view class="tips">您已解锁老用户专享价，可优先参与特色拼团。</view>
+      <scroll-view scroll-x>
+        <view class="vip-wrap">
+          <product-card wx:for="{{vipProducts}}" wx:key="id" product="{{item}}" isVip="{{true}}" bind:tap="onTapProduct" />
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="card section link-block">
+      <view class="section-title">公益资讯</view>
+      <block wx:for="{{links}}" wx:key="url">
+        <view class="link-item" data-url="{{item.url}}" data-title="{{item.title}}" bindtap="onTapLink">
+          <image class="link-cover" src="{{item.cover}}" mode="aspectFill" />
+          <view class="link-content">
+            <view class="text-ellipsis-2">{{item.title}}</view>
+            <view class="link-meta">{{item.source}} · {{item.publishAt}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+
+    <view class="section">
+      <view class="section-title">精选推荐</view>
+      <view class="goods-grid">
+        <product-card wx:for="{{recommendProducts}}" wx:key="id" product="{{item}}" isVip="{{isVip}}" bind:tap="onTapProduct" />
+      </view>
+      <view wx:if="{{hasMore && loadingMore}}" class="load-more">加载中...</view>
+      <view wx:elif="{{hasMore}}" class="load-more">上滑加载更多</view>
+      <view wx:else class="load-more">没有更多商品了</view>
+    </view>
+  </block>
+</view>

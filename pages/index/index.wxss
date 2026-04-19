@@ -1,0 +1,172 @@
+.search-bar {
+  padding: 14rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  background: #f5f7fa;
+  border-radius: 999rpx;
+  height: 72rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+}
+
+.clear {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.search-btn {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+}
+
+.hot-row {
+  margin: 14rpx 0 22rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  align-items: center;
+}
+
+.label {
+  color: #999;
+  font-size: 22rpx;
+}
+
+.hot {
+  background: #f6ffed;
+  color: var(--primary-dark);
+  border-radius: 999rpx;
+  padding: 6rpx 14rpx;
+  font-size: 22rpx;
+}
+
+.banner {
+  height: 320rpx;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.category-section {
+  margin-top: 24rpx;
+  padding: 20rpx;
+}
+
+.category-grid {
+  margin-top: 16rpx;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10rpx;
+}
+
+.category-item {
+  text-align: center;
+  font-size: 22rpx;
+  color: #333;
+}
+
+.icon-wrap {
+  width: 76rpx;
+  height: 76rpx;
+  margin: 0 auto 8rpx;
+  border-radius: 50%;
+  background: #f6ffed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+
+.head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.group-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.group-wrap,
+.vip-wrap {
+  display: inline-flex;
+}
+
+.vip-block {
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f6ffed, #ffffff);
+}
+
+.tips {
+  margin: 10rpx 0 16rpx;
+  color: #4b7a2a;
+  font-size: 22rpx;
+}
+
+.link-block {
+  padding: 20rpx;
+}
+
+.link-item {
+  margin-top: 16rpx;
+  display: flex;
+  gap: 14rpx;
+}
+
+.link-cover {
+  width: 160rpx;
+  height: 110rpx;
+  border-radius: 12rpx;
+  background: #f1f1f1;
+}
+
+.link-content {
+  flex: 1;
+}
+
+.link-meta {
+  margin-top: 8rpx;
+  color: #999;
+  font-size: 20rpx;
+}
+
+.goods-grid {
+  margin-top: 14rpx;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16rpx;
+}
+
+.load-more {
+  text-align: center;
+  color: #999;
+  font-size: 22rpx;
+  padding: 20rpx 0 40rpx;
+}
