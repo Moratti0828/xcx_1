@@ -35,18 +35,25 @@ exports.main = async (event) => {
 
     if (!openid) return fail('未获取到用户身份');
 
-    const user = await ensureUser(openid);
     if (action === 'initUser') {
+      const user = await ensureUser(openid);
       return ok({ user });
     }
 
-    const [banners, categories, groups, links, recommend, vipList] = await Promise.all([
+    // List view projection fields
+    const productListFields = {
+      _id: 1, title: 1, cover: 1, price: 1, groupPrice: 1, soldCount: 1, stock: 1, tags: 1
+    };
+
+    const [user, banners, categories, groups, links, recommend, vipList] = await Promise.all([
+      // Do not block home API on user creation unless specifically needed, but to avoid changing front-end behavior significantly we still return it
+      ensureUser(openid).catch(() => null),
       db.collection('banners').orderBy('sort', 'asc').limit(5).get(),
       db.collection('categories').orderBy('sort', 'asc').limit(10).get(),
       db.collection('groups').where({ status: 'ongoing' }).orderBy('expireAt', 'asc').limit(10).get(),
       db.collection('links').orderBy('publishAt', 'desc').limit(6).get(),
-      db.collection('products').orderBy('soldCount', 'desc').skip(Number(event.skip || 0)).limit(Number(event.limit || 10)).get(),
-      db.collection('products').where({ stock: db.command.gt(0) }).orderBy('groupPrice', 'asc').limit(6).get()
+      db.collection('products').field(productListFields).orderBy('soldCount', 'desc').skip(Number(event.skip || 0)).limit(Number(event.limit || 10)).get(),
+      db.collection('products').where({ stock: db.command.gt(0) }).field(productListFields).orderBy('groupPrice', 'asc').limit(6).get()
     ]);
 
     return ok({

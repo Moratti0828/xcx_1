@@ -38,7 +38,13 @@ exports.main = async (event) => {
     if (origin) condition.origin = db.RegExp({ regexp: origin, options: 'i' });
     if (freeShipping) condition.tags = _.in(['包邮']);
 
-    let query = db.collection('products').where(condition);
+    // Field projection for list queries
+    const listFields = {
+      _id: 1, title: 1, cover: 1, price: 1, groupPrice: 1, soldCount: 1, stock: 1, tags: 1
+    };
+
+    let query = db.collection('products').where(condition).field(listFields);
+    
     if (sort === 'priceAsc') query = query.orderBy('price', 'asc');
     else if (sort === 'priceDesc') query = query.orderBy('price', 'desc');
     else if (sort === 'soldDesc') query = query.orderBy('soldCount', 'desc');
@@ -48,10 +54,15 @@ exports.main = async (event) => {
     const limitNum = Math.max(1, Math.min(20, Number(pageSize)));
     const skip = (pageNum - 1) * limitNum;
 
+    // Only fetch categories on the first page to save bandwidth
+    const fetchCategories = pageNum === 1 
+      ? db.collection('categories').orderBy('sort', 'asc').get()
+      : Promise.resolve({ data: [] });
+
     const [listRes, countRes, categoriesRes] = await Promise.all([
       query.skip(skip).limit(limitNum).get(),
       db.collection('products').where(condition).count(),
-      db.collection('categories').orderBy('sort', 'asc').get()
+      fetchCategories
     ]);
 
     return ok({
@@ -60,7 +71,7 @@ exports.main = async (event) => {
       pageSize: limitNum,
       total: countRes.total,
       hasMore: skip + listRes.data.length < countRes.total,
-      categories: categoriesRes.data
+      categories: categoriesRes.data // Array will be empty on subsequent pages
     });
   } catch (err) {
     return fail(err.message || '搜索失败');

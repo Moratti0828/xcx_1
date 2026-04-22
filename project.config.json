@@ -37,7 +37,7 @@
   "simulatorType": "wechat",
   "condition": {},
   "cloudfunctionRoot": "cloudfunctions/",
-  "srcMiniprogramRoot": "./",
+  "miniprogramRoot": "miniprogram/",
   "simulatorPluginLibVersion": {},
   "packOptions": {
     "ignore": [
