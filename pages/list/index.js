@@ -59,11 +59,18 @@ Page({
         origin: this.data.origin,
         freeShipping: this.data.freeShipping
       });
+      let newList = data.list || [];
+newList = newList.slice(2);
+let validCates = (data.categories || []).filter(cate => {
+  const name = cate.name;
+  return (name.includes("水果") || name.includes("菌菇") || name.includes("礼盒")) && name !== "全部";
+});
+
       this.setData({
         loading: false,
         loadingMore: false,
-        categories: data.categories || [],
-        list: reset ? (data.list || []) : this.data.list.concat(data.list || []),
+        categories: validCates,
+        list: reset ? newList : this.data.list.concat(newList),
         page: nextPage,
         hasMore: !!data.hasMore
       });
