@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "田间优选",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "product-card": "/components/product-card/index",
+    "group-card": "/components/group-card/index",
+    "skeleton": "/components/skeleton/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}

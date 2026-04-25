@@ -1,0 +1,38 @@
+<view class="container">
+  <scroll-view class="cate-scroll" scroll-x>
+    <view class="cate-wrap">
+      <view wx:if="{{!categoryId}}" class="cate active" data-id="" bindtap="selectCategory">全部</view>
+      <view wx:else class="cate" data-id="" bindtap="selectCategory">全部</view>
+      <block wx:for="{{categories}}" wx:key="id">
+        <view wx:if="{{categoryId===item.id}}" class="cate active" data-id="{{item.id}}" bindtap="selectCategory">{{item.name}}</view>
+        <view wx:else class="cate" data-id="{{item.id}}" bindtap="selectCategory">{{item.name}}</view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <view class="toolbar card">
+    <view class="sort-row">
+      <block wx:for="{{sortTabs}}" wx:key="value">
+        <view wx:if="{{sort===item.value}}" class="sort-item on" data-sort="{{item.value}}" bindtap="selectSort">{{item.label}}</view>
+        <view wx:else class="sort-item" data-sort="{{item.value}}" bindtap="selectSort">{{item.label}}</view>
+      </block>
+    </view>
+    <view class="filter-row">
+      <text wx:if="{{origin}}" class="filter on" data-key="origin" bindtap="toggleFilter">产地筛选</text>
+      <text wx:else class="filter" data-key="origin" bindtap="toggleFilter">产地筛选</text>
+      <text wx:if="{{freeShipping}}" class="filter on" data-key="freeShipping" bindtap="toggleFilter">仅看包邮</text>
+      <text wx:else class="filter" data-key="freeShipping" bindtap="toggleFilter">仅看包邮</text>
+    </view>
+  </view>
+
+  <skeleton wx:if="{{loading}}" type="list" count="6" />
+  <empty-state wx:elif="{{!list.length}}" title="暂无商品" desc="请切换筛选条件" />
+
+  <view wx:else class="grid">
+    <product-card wx:for="{{list}}" wx:key="id" product="{{item}}" isVip="{{isVip}}" bind:tap="onTapProduct" />
+  </view>
+
+  <view wx:if="{{hasMore && loadingMore}}" class="load-more">加载中...</view>
+  <view wx:elif="{{hasMore}}" class="load-more">上滑加载更多</view>
+  <view wx:else class="load-more">已经到底了</view>
+</view>

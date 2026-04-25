@@ -1,0 +1,6 @@
+<view class="empty-wrap">
+  <view class="icon">🌱</view>
+  <view class="title">{{title}}</view>
+  <view class="desc">{{desc}}</view>
+  <button wx:if="{{buttonText}}" class="btn" bindtap="onRetry">{{buttonText}}</button>
+</view>

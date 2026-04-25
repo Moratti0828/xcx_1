@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="header">
+    <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+    <view class="name">{{userInfo.nickName}}</view>
+    <view class="vip" wx:if="{{isVip}}">老用户专享</view>
+    <view class="sub" wx:else>累计下单 {{orderCount}} 次，满 {{vipThreshold}} 次升级老用户</view>
+  </view>
+
+  <view class="card quick">
+    <view class="item" data-status="all" bindtap="goOrders">全部订单</view>
+    <view class="item" data-status="pending" bindtap="goOrders">待支付</view>
+    <view class="item" data-status="paid" bindtap="goOrders">已支付</view>
+    <view class="item" data-status="canceled" bindtap="goOrders">已取消</view>
+  </view>
+
+  <view class="card menu">
+    <view class="menu-item" wx:for="{{actions}}" wx:key="title" data-path="{{item.path}}" bindtap="goPage">
+      <text>{{item.title}}</text>
+      <text>›</text>
+    </view>
+    <view class="menu-item" bindtap="contactService">
+      <text>联系客服</text>
+      <text>›</text>
+    </view>
+  </view>
+</view>

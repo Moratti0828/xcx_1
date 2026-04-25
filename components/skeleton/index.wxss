@@ -1,0 +1,44 @@
+.skeleton-wrap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20rpx;
+}
+
+.item {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 16rpx;
+}
+
+.thumb {
+  width: 100%;
+  height: 220rpx;
+  border-radius: 12rpx;
+  background: #f2f3f5;
+}
+
+.line {
+  margin-top: 12rpx;
+  height: 24rpx;
+  border-radius: 999rpx;
+  background: #f2f3f5;
+}
+
+.short {
+  width: 70%;
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f2f3f5 25%, #e6e7eb 37%, #f2f3f5 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.2s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}

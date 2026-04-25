@@ -1,0 +1,50 @@
+@import "styles/theme.wxss";
+
+page {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--font-body);
+  font-family: PingFang SC, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.container {
+  padding: var(--space-lg);
+  box-sizing: border-box;
+}
+
+.section {
+  margin-bottom: var(--space-lg);
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-light);
+}
+
+.btn-primary {
+  height: 80rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  line-height: 80rpx;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+}
+
+.btn-danger {
+  height: 80rpx;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  line-height: 80rpx;
+  border: none;
+  color: #fff;
+  background: linear-gradient(135deg, var(--danger), #ff7875);
+}
+
+.text-ellipsis-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

@@ -1,0 +1,14 @@
+<view class="container">
+  <view class="card form">
+    <input class="ipt" placeholder="收货人姓名" data-key="name" value="{{form.name}}" bindinput="onInput" />
+    <input class="ipt" placeholder="手机号" type="number" data-key="mobile" value="{{form.mobile}}" bindinput="onInput" />
+    <input class="ipt" placeholder="省份" data-key="province" value="{{form.province}}" bindinput="onInput" />
+    <input class="ipt" placeholder="城市" data-key="city" value="{{form.city}}" bindinput="onInput" />
+    <input class="ipt" placeholder="区县" data-key="district" value="{{form.district}}" bindinput="onInput" />
+    <textarea class="ipt area" placeholder="详细地址" data-key="detail" value="{{form.detail}}" bindinput="onInput"></textarea>
+    <checkbox-group bindchange="onDefaultChange">
+      <label class="default"><checkbox value="1" checked="{{form.isDefault}}" />设为默认地址</label>
+    </checkbox-group>
+  </view>
+  <button class="btn" bindtap="save">保存地址</button>
+</view>

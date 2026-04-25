@@ -1,0 +1,30 @@
+<view wx:if="{{visible}}" class="mask" bindtap="close">
+  <view class="panel" catchtap="stop">
+    <view class="head">
+      <text class="title">选择规格</text>
+      <text class="close" bindtap="close">×</text>
+    </view>
+
+    <block wx:for="{{product.specs || []}}" wx:for-item="spec" wx:key="name">
+      <view class="spec-row">
+        <view class="spec-name">{{spec.name}}</view>
+        <view class="spec-options">
+          <block wx:for="{{spec.options}}" wx:for-item="opt" wx:key="*this">
+            <view class="option {{selected[spec.name] === opt ? 'active' : ''}}" data-name="{{spec.name}}" data-option="{{opt}}" bindtap="selectSpec">{{opt}}</view>
+          </block>
+        </view>
+      </view>
+    </block>
+
+    <view class="qty-row">
+      <text>数量</text>
+      <view class="stepper">
+        <text class="step" data-delta="-1" bindtap="step">-</text>
+        <text class="num">{{qty}}</text>
+        <text class="step" data-delta="1" bindtap="step">+</text>
+      </view>
+    </view>
+
+    <button class="confirm" bindtap="confirm">确认</button>
+  </view>
+</view>

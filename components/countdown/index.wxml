@@ -1,0 +1,4 @@
+<view class="countdown {{ended ? 'end' : ''}}">
+  <text>剩余</text>
+  <text class="time">{{text}}</text>
+</view>

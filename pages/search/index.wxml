@@ -1,0 +1,32 @@
+<view class="container">
+  <view class="search-box card">
+    <input class="ipt" placeholder="输入商品关键词" value="{{keyword}}" bindinput="onInput" bindconfirm="onConfirm" confirm-type="search" />
+    <text wx:if="{{keyword}}" class="clear" bindtap="onClear">清空</text>
+    <button class="btn" bindtap="onConfirm">搜索</button>
+  </view>
+
+  <view class="block">
+    <view class="head">
+      <text class="title">搜索历史</text>
+      <text class="clear-all" bindtap="onClearHistory">清空</text>
+    </view>
+    <view class="tags">
+      <text wx:for="{{history}}" wx:key="*this" class="tag" data-keyword="{{item}}" bindtap="onTapHistory">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="block">
+    <view class="title">热门搜索</view>
+    <view class="tags">
+      <text wx:for="{{hotWords}}" wx:key="*this" class="tag hot" data-keyword="{{item}}" bindtap="onTapHot">{{item}}</text>
+    </view>
+  </view>
+
+  <skeleton wx:if="{{loading}}" type="list" count="4" />
+  <empty-state wx:elif="{{hasSearched && !list.length}}" title="未找到相关商品" desc="换个关键词试试" />
+
+  <view wx:else class="grid">
+    <product-card wx:for="{{list}}" wx:key="id" product="{{item}}" isVip="{{isVip}}" bind:tap="onTapProduct" />
+
+  </view>
+</view>

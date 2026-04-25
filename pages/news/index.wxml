@@ -1,0 +1,64 @@
+<view class="container">
+  <view class="notice card">资讯内容不在小程序内落地，仅提供可信来源链接跳转（域名请在后台白名单配置）。</view>
+
+  <skeleton wx:if="{{loading}}" count="4" />
+  <empty-state wx:elif="{{!list.length}}" title="暂无资讯" />
+
+  <view wx:else>
+    <!-- 第1条：新华社中央一号文件 -->
+  <view class="card item" 
+    data-url="https://v.douyin.com/Q09ObEOJCTM/" 
+    bindtap="goLink">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="content">
+      <view class="title" text-ellipsis-2>新华社消息 | 2026年中央一号文件发布</view>
+      <view class="meta">新华社 · 2026-09-29</view>
+    </view>
+  </view>
+
+  <!-- 第2条：中国新闻网乡村振兴 -->
+  <view class="card item" 
+    data-url="https://v.douyin.com/qpBlx_T0BWM/" 
+    bindtap="goLink">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="content">
+      <view class="title" text-ellipsis-2>近年来，随着乡村振兴战略深入推进</view>
+      <view class="meta">中国新闻网 · 2026-10-08</view>
+    </view>
+  </view>
+
+  <!-- 第3条：见川云南农业规划 -->
+  <view class="card item" 
+    data-url="https://v.douyin.com/LYtjQlD8pp4/" 
+    bindtap="goLink">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="content">
+      <view class="title" text-ellipsis-2>云南“十五五”规划，农业重点变化</view>
+      <view class="meta">见川云南 · 2026-03-04</view>
+    </view>
+  </view>
+
+  <!-- 第4条：人民网科技助农 -->
+  <view class="card item" 
+    data-url="https://www.people.com.cn/" 
+    bindtap="goLink">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="content">
+      <view class="title" text-ellipsis-2>科技让“会种地”变成“慧种地”！</view>
+      <view class="meta">人民网 · 2026-04-25</view>
+    </view>
+  </view>
+
+  <!-- 第5条：农业农村部官网资讯（已修改） -->
+  <view class="card item" 
+    data-url="https://www.zgny.gov.cn/" 
+    bindtap="goLink">
+    <image class="cover" src="{{item.cover}}" mode="aspectFill" />
+    <view class="content">
+      <view class="title" text-ellipsis-2>农业农村部官网 | 最新农业政策资讯</view>
+      <view class="meta">农业农村部 · 2026-04-25
+    </view>
+      </view>
+    </view>
+  </view>
+</view>

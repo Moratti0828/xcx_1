@@ -1,0 +1,68 @@
+:root {
+  --primary: #52C41A;
+  --primary-deep: #4CAF50;
+  --primary-dark: #389E0D;
+  --danger: #FF4D4F;
+  --warning: #FAAD14;
+
+  --bg-page: #F5F7FA;
+  --bg-card: #FFFFFF;
+  --bg-soft: #F6FFED;
+
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --text-tertiary: #999999;
+
+  --radius-sm: 12rpx;
+  --radius-md: 16rpx;
+  --radius-lg: 24rpx;
+
+  --space-xs: 8rpx;
+  --space-sm: 16rpx;
+  --space-md: 24rpx;
+  --space-lg: 32rpx;
+
+  --font-title: 36rpx;
+  --font-subtitle: 28rpx;
+  --font-body: 24rpx;
+  --font-mini: 22rpx;
+
+  --shadow-light: 0 8rpx 24rpx rgba(0, 0, 0, 0.06);
+  --shadow-strong: 0 12rpx 36rpx rgba(0, 0, 0, 0.12);
+}
+
+.title {
+  font-size: var(--font-title);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.subtitle {
+  font-size: var(--font-subtitle);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.badge-hot {
+  background: var(--danger);
+  color: #fff;
+  border-radius: 999rpx;
+  padding: 4rpx 14rpx;
+  font-size: 20rpx;
+}
+
+.price {
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 30rpx;
+}
+
+.vip-price {
+  color: var(--primary-dark);
+  font-weight: 600;
+  font-size: 26rpx;
+}
